@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gizlilik Politikası — OrnGame</title>
+<meta name="description" content="OrnGame ve Tabu Şişesi gizlilik politikası.">
+<meta name="theme-color" content="#07030c">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="OrnGame ana sayfa"><span>Orn</span><span class="g">Game</span></a>
+  <nav class="links" aria-label="Site menüsü">
+    <a href="index.html#oyunlar">Oyunlar</a>
+    <a href="index.html#hakkimizda">Hakkımızda</a>
+    <a href="index.html#iletisim">İletişim</a>
+    <a href="gizlilik.html" aria-current="page">Gizlilik</a>
+  </nav>
+</header>
+
+<main class="band">
+<article class="doc">
+  <h1>Gizlilik Politikası</h1>
+  <p class="meta">Geçerlilik tarihi: 5 Aralık 2026 · Kapsam: OrnGame ve Tabu Şişesi (Android, paket adı com.orngame.tabusisesi)</p>
+  <nav class="toc" aria-label="Bölümler">
+    <a href="#ozet">Özet</a><a href="#cihaz">Cihazda tutulanlar</a><a href="#internet">İnternet kullanımı</a><a href="#izinler">İzinler</a><a href="#cocuklar">Çocuklar</a><a href="#silme">Silme</a><a href="#iletisim-p">İletişim</a><a href="#en">English</a>
+  </nav>
+
+  <h2 id="ozet">Kısaca</h2>
+  <p>Tabu Şişesi'ni oynamak için hesap açmanız gerekmez. OrnGame, oyuncularından kişisel veri <b>toplamaz, saklamaz, satmaz ve paylaşmaz</b>. Oyunda reklam, analiz (analytics) aracı, takip kodu ve gerçek parayla satın alma yoktur. Oyundaki "jeton"lar yalnızca oyun içi puandır; parayla alınıp satılamaz.</p>
+
+  <h2 id="cihaz">Cihazınızda tutulan bilgiler</h2>
+  <p>Oyunun çalışması için aşağıdaki bilgiler <b>yalnızca sizin telefonunuzda</b> saklanır, bize gönderilmez:</p>
+  <table>
+    <thead><tr><th>Bilgi</th><th>Neden</th></tr></thead>
+    <tbody>
+      <tr><td>Oyuncu adları ve takım sayısı</td><td>Bir sonraki oyunda tekrar yazmamanız için</td></tr>
+      <tr><td>Oyun ayarları (süre, pas, ses vb.)</td><td>Tercihlerinizi hatırlamak için</td></tr>
+      <tr><td>Oynanan kartların listesi</td><td>Aynı kartın tekrar gelmemesi için</td></tr>
+      <tr><td>İki telefon bağlantısı için oda kodu</td><td>Hakem telefonunun aynı odaya bağlanabilmesi için</td></tr>
+      <tr><td>İndirilen oyun güncellemeleri</td><td>Oyunun en yeni sürümünü çevrimdışı da çalıştırabilmek için</td></tr>
+    </tbody>
+  </table>
+  <p>Oyuncu adı olarak gerçek isim yazmak zorunda değilsiniz; takma ad da kullanabilirsiniz.</p>
+
+  <h2 id="internet">İnternet kullanımı</h2>
+  <p>Tek telefonla oynarken oyun tamamen cihazda çalışır. İnternet yalnızca şu iki durumda kullanılır:</p>
+  <ul>
+    <li><b>İki telefonu bağlamak (isteğe bağlı "Hakem Telefonu"):</b> Telefonlar birbirini bulmak için açık kaynak PeerJS hizmetinin halka açık eşleştirme sunucusunu (0.peerjs.com) ve bağlantı kurmak için Google'ın STUN sunucusunu kullanır. Bu sırada bu sunuculara cihazınızın IP adresi ve rastgele oluşturulmuş bir oda kodu iletilir. Oyun durumu (kart, puan, takım adları) iki telefon arasında doğrudan, şifreli WebRTC bağlantısıyla aktarılır ve OrnGame tarafından görülmez ya da kaydedilmez.</li>
+    <li><b>Güncelleme kontrolü:</b> Oyun açıldığında yeni içerik olup olmadığını GitHub (raw.githubusercontent.com) üzerinden kontrol eder ve varsa indirir. Bu istekte kişisel bilgi gönderilmez; GitHub, standart sunucu kayıtları kapsamında IP adresinizi kendi gizlilik politikasına göre işleyebilir.</li>
+  </ul>
+  <p>Bu üçüncü taraf hizmetlerin kendi gizlilik politikaları geçerlidir: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://policies.google.com/privacy">Google</a>, <a href="https://peerjs.com/">PeerJS</a>.</p>
+
+  <h2 id="izinler">Uygulama izinleri</h2>
+  <table>
+    <thead><tr><th>İzin</th><th>Kullanım amacı</th></tr></thead>
+    <tbody>
+      <tr><td>İnternet erişimi</td><td>İki telefon bağlantısı ve güncellemeler</td></tr>
+      <tr><td>Ağ durumunu görme</td><td>Bağlantı olup olmadığını anlamak</td></tr>
+      <tr><td>Titreşim</td><td>Tabu, süre bitimi gibi anlarda telefonu titretmek</td></tr>
+    </tbody>
+  </table>
+  <p>Oyun kamera, mikrofon, konum, rehber, dosyalar veya hesap bilgilerinize erişmez.</p>
+
+  <h2 id="cocuklar">Çocukların gizliliği</h2>
+  <p>Oyun aileler ve arkadaş grupları için tasarlanmıştır. Hiçbir yaş grubundan kişisel veri toplamadığımız için çocuklardan da bilerek veri toplanmaz.</p>
+
+  <h2 id="silme">Verilerinizi silme</h2>
+  <p>Cihazınızda tutulan tüm oyun bilgilerini silmek için uygulamayı kaldırmanız ya da <i>Ayarlar → Uygulamalar → Tabu Şişesi → Depolama → Verileri temizle</i> yolunu izlemeniz yeterlidir. Sunucularımızda size ait veri bulunmadığından ayrıca bir silme talebine gerek yoktur.</p>
+
+  <h2>Değişiklikler</h2>
+  <p>Bu politikayı güncellersek yeni sürümü bu sayfada yayımlar ve yukarıdaki geçerlilik tarihini değiştiririz.</p>
+
+  <h2 id="iletisim-p">İletişim</h2>
+  <p>Gizlilikle ilgili sorularınız için: <a id="mailP" href="mailto:onurjackilhan@gmail.com"><b>onurjackilhan@gmail.com</b></a></p>
+
+  <h2 id="en" lang="en">English summary</h2>
+  <div lang="en">
+    <p>Tabu Şişesi (com.orngame.tabusisesi) by OrnGame requires no account and OrnGame does not collect, store, sell or share personal data. There are no ads, no analytics and no real-money purchases. Player names, settings and the list of played cards are stored only on your device. The internet is used only to (1) optionally link two phones via the public PeerJS signalling server and Google's STUN server, which receive your IP address and a random room code, with game data sent directly between the phones over encrypted WebRTC, and (2) check GitHub for game content updates. Permissions: internet, network state, vibration. Uninstall the app or clear its storage to delete all data. Contact: onurjackilhan@gmail.com</p>
+  </div>
+</article>
+</main>
+
+<footer class="foot">
+  <a class="brand small" href="index.html"><span>Orn</span><span class="g">Game</span></a>
+  <p>© 2026 OrnGame · <a href="index.html">Ana sayfa</a></p>
+</footer>
+</body>
+</html>

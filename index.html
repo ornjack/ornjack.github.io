@@ -170,7 +170,34 @@
 <section class="band contact" id="iletisim">
   <div class="wrap">
     <h2>İletişim</h2>
-    <p>Öneri, hata bildirimi ya da iş birliği için bize yazın.</p>
+    <p>Öneri, hata bildirimi ya da iş birliği için bize yazın. Mesajın doğrudan e-posta kutumuza düşer.</p>
+
+    <form class="cform" id="cform" novalidate>
+      <div class="row2">
+        <label>Adın<input name="name" id="cfName" autocomplete="name" required maxlength="80"></label>
+        <label>E-posta adresin<input name="email" id="cfMail" type="email" autocomplete="email" required maxlength="120"></label>
+      </div>
+      <fieldset class="topics">
+        <legend>Konu</legend>
+        <label><input type="radio" name="topic" value="Öneri" checked><span>💡 Öneri</span></label>
+        <label><input type="radio" name="topic" value="Hata bildirimi"><span>🐞 Hata bildirimi</span></label>
+        <label><input type="radio" name="topic" value="İş birliği"><span>🤝 İş birliği</span></label>
+        <label><input type="radio" name="topic" value="Diğer"><span>✉️ Diğer</span></label>
+      </fieldset>
+      <label>Hangi oyun?
+        <select name="game" id="cfGame"><option>Genel</option><option>Tabu Şişesi</option><option>Son Kale</option><option>Demir Cephe</option></select>
+      </label>
+      <label>Mesajın<textarea name="message" id="cfMsg" rows="5" required maxlength="4000" placeholder="Bize ne söylemek istersin?"></textarea></label>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cf-foot">
+        <button type="submit" class="btn" id="cfSend">Gönder 🚀</button>
+        <span class="cf-count" id="cfCount">0 / 4000</span>
+      </div>
+      <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
+      <p class="cf-note">Gönderdiğin ad, e-posta ve mesaj, iletilmek üzere FormSubmit hizmeti aracılığıyla bize e-postayla ulaşır; sitede saklanmaz.</p>
+    </form>
+
+    <p class="or">ya da doğrudan yaz:</p>
     <p class="mail"><a id="mailText" href="mailto:orngamestore@gmail.com">orngamestore@gmail.com</a> <button type="button" class="copy" id="copyMail" hidden>Kopyala</button></p>
   </div>
 </section>
@@ -237,6 +264,36 @@
       requestAnimationFrame(loop)};
     size();addEventListener('resize',size);requestAnimationFrame(loop);
   }
+
+  /* iletişim formu: FormSubmit üzerinden doğrudan e-postaya */
+  const cf=document.getElementById('cform'),cfName=document.getElementById('cfName'),cfMail=document.getElementById('cfMail'),st=document.getElementById('cfStatus'),sendBtn=document.getElementById('cfSend'),msg=document.getElementById('cfMsg'),cnt=document.getElementById('cfCount');
+  msg.addEventListener('input',()=>{cnt.textContent=msg.value.length+' / 4000'});
+  try{const d=JSON.parse(localStorage.getItem('og_cf')||'{}');if(d.name)cfName.value=d.name;if(d.email)cfMail.value=d.email}catch(e){}
+  const say=(t,k)=>{st.textContent=t;st.className='cf-status '+(k||'')};
+  cf.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const to=(document.getElementById('mailText').textContent||'').trim();
+    const name=cfName.value.trim(),email=cfMail.value.trim(),text=msg.value.trim();
+    if(cf._honey.value)return;
+    if(!name){say('Lütfen adını yaz.','bad');cfName.focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('Geçerli bir e-posta adresi yaz ki sana dönebilelim.','bad');cfMail.focus();return}
+    if(text.length<5){say('Mesajın biraz kısa kaldı.','bad');msg.focus();return}
+    const topic=cf.topic.value,game=cf.game.value;
+    sendBtn.disabled=true;sendBtn.textContent='Gönderiliyor…';say('');
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({Ad:name,'E-posta':email,Konu:topic,Oyun:game,Mesaj:text,_replyto:email,_subject:'OrnGame sitesi: '+topic+' ('+game+') — '+name,_template:'table',_captcha:'false'})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||String(j.success)!=='true')throw new Error(j.message||('HTTP '+r.status));
+      try{localStorage.setItem('og_cf',JSON.stringify({name,email}))}catch(e){}
+      msg.value='';cnt.textContent='0 / 4000';
+      say('Mesajın bize ulaştı, teşekkürler! En kısa sürede '+email+' adresine dönüş yapacağız. 🎉','ok');
+      sendBtn.textContent='Gönderildi ✓';setTimeout(()=>{sendBtn.disabled=false;sendBtn.textContent='Gönder 🚀'},4000);
+    }catch(err){
+      sendBtn.disabled=false;sendBtn.textContent='Tekrar dene';
+      say('Mesaj şu an gönderilemedi. İnternet bağlantını kontrol edip tekrar dene ya da aşağıdaki adrese doğrudan yaz.','bad');
+    }
+  });
 
   const mail=document.getElementById('mailText'),cp=document.getElementById('copyMail');
   if(mail.textContent.includes('@')){cp.hidden=false;cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(mail.textContent.trim());cp.textContent='Kopyalandı'}catch(e){cp.textContent='Kopyalanamadı'}setTimeout(()=>cp.textContent='Kopyala',1600)})}

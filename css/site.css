@@ -196,3 +196,34 @@ html{background:var(--bg)}
 .links a:hover::after{transform:scaleX(1)}
 
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}#fx{display:none}}
+
+/* iletişim formu */
+.cform{max-width:640px;margin:22px auto 0;text-align:left;display:grid;gap:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.cform label{display:grid;gap:6px;font-weight:700;color:#fff}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cform input,.cform textarea,.cform select{font:500 16px/1.4 "Baloo 2",system-ui,sans-serif;color:#fff;background:#0d0617;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;min-height:48px;width:100%;transition:border-color .2s,box-shadow .2s}
+.cform textarea{resize:vertical;min-height:130px}
+.cform input:focus,.cform textarea:focus,.cform select:focus{outline:none;border-color:var(--c2);box-shadow:0 0 0 3px rgba(163,92,255,.3)}
+.topics{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.topics legend{font-weight:700;margin-bottom:6px;padding:0}
+.topics label{display:block;font-weight:600}
+.topics input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.topics span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);cursor:pointer;color:var(--mut);transition:all .2s}
+.topics input:checked+span{background:var(--grad);color:#120620;border-color:transparent;font-weight:800}
+.topics input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px}
+.cf-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cf-foot .btn{border:0;cursor:pointer;font:800 18px "Baloo 2",sans-serif}
+.cf-foot .btn:disabled{opacity:.7;cursor:wait}
+.cf-count{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.cf-status{margin:0;min-height:1.4em;font-weight:700}
+.cf-status.ok{color:#6dffb0}.cf-status.bad{color:#ff8aa8}
+.cf-note{margin:0;font-size:13px;color:var(--mut)!important}
+.or{margin:26px 0 4px}
+@media (max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .nav{gap:4px;padding-bottom:4px}
+  .links{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;margin:0 -6px}
+  .links::-webkit-scrollbar{display:none}
+  .links a{flex:none}
+}

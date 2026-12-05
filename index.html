@@ -194,6 +194,7 @@
         <span class="cf-count" id="cfCount">0 / 4000</span>
       </div>
       <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
+      <a class="cf-mailto" id="cfMailto" hidden>📧 E-posta uygulamamla gönder</a>
       <p class="cf-note">Gönderdiğin ad, e-posta ve mesaj, iletilmek üzere FormSubmit hizmeti aracılığıyla bize e-postayla ulaşır; sitede saklanmaz.</p>
     </form>
 
@@ -286,14 +287,23 @@
       const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({Ad:name,'E-posta':email,Konu:topic,Oyun:game,Mesaj:text,_replyto:email,_subject:'OrnGame sitesi: '+topic+' ('+game+') — '+name,_template:'table',_captcha:'false'})});
       const j=await r.json().catch(()=>({}));
-      if(!r.ok||String(j.success)!=='true')throw new Error(j.message||('HTTP '+r.status));
+      if(!r.ok||String(j.success)!=='true'){const er=new Error(j.message||('HTTP '+r.status));er.status=r.status;throw er}
       try{localStorage.setItem('og_cf',JSON.stringify({name,email}))}catch(e){}
       msg.value='';cnt.textContent='0 / 4000';
       say('Mesajın bize ulaştı, teşekkürler! En kısa sürede '+email+' adresine dönüş yapacağız. 🎉','ok');
       sendBtn.textContent='Gönderildi ✓';setTimeout(()=>{sendBtn.disabled=false;sendBtn.textContent='Gönder 🚀'},4000);
     }catch(err){
       sendBtn.disabled=false;sendBtn.textContent='Tekrar dene';
-      say('Mesaj şu an gönderilemedi. İnternet bağlantını kontrol edip tekrar dene ya da aşağıdaki adrese doğrudan yaz.','bad');
+      const m=String(err.message||'');
+      let t;
+      if(/activat/i.test(m))t='Form henüz etkinleştirilmemiş. Site sahibine bir onay e-postası gönderildi; onaylanınca mesajlar iletilecek. Şimdilik aşağıdaki düğmeyle e-posta uygulamandan gönderebilirsin.';
+      else if(err.status===429||/rate limit/i.test(m))t='Çok kısa sürede fazla deneme yapıldı. Birkaç dakika sonra tekrar dene ya da aşağıdaki düğmeyle gönder.';
+      else if(err instanceof TypeError)t='Bağlantı kurulamadı (internet ya da bir reklam engelleyici olabilir). Aşağıdaki düğmeyle e-posta uygulamandan gönderebilirsin.';
+      else t='Mesaj şu an gönderilemedi'+(m?' ('+m+')':'')+'. Aşağıdaki düğmeyle e-posta uygulamandan gönderebilirsin.';
+      say(t,'bad');
+      const ml=document.getElementById('cfMailto');
+      ml.href='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent('OrnGame sitesi: '+topic+' ('+game+') — '+name)+'&body='+encodeURIComponent(text+'\n\n— '+name+' <'+email+'>');
+      ml.hidden=false;
     }
   });
 

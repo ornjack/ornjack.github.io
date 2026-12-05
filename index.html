@@ -269,6 +269,7 @@
   }
 
   /* iletişim formu: FormSubmit üzerinden doğrudan e-postaya */
+  const FS_ID='fcdefae4db4a35fe2173b1eb974173bf'; // FormSubmit gizli kimliği (e-posta adresini gizler)
   const cf=document.getElementById('cform'),cfName=document.getElementById('cfName'),cfMail=document.getElementById('cfMail'),st=document.getElementById('cfStatus'),sendBtn=document.getElementById('cfSend'),msg=document.getElementById('cfMsg'),cnt=document.getElementById('cfCount');
   msg.addEventListener('input',()=>{cnt.textContent=msg.value.length+' / 4000'});
   try{const d=JSON.parse(localStorage.getItem('og_cf')||'{}');if(d.name)cfName.value=d.name;if(d.email)cfMail.value=d.email}catch(e){}
@@ -284,7 +285,7 @@
     const topic=cf.topic.value,game=cf.game.value;
     sendBtn.disabled=true;sendBtn.textContent='Gönderiliyor…';say('');
     try{
-      const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      const r=await fetch('https://formsubmit.co/ajax/'+FS_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({Ad:name,'E-posta':email,Konu:topic,Oyun:game,Mesaj:text,_replyto:email,_subject:'OrnGame sitesi: '+topic+' ('+game+') — '+name,_template:'table',_captcha:'false'})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||String(j.success)!=='true'){const er=new Error(j.message||('HTTP '+r.status));er.status=r.status;throw er}

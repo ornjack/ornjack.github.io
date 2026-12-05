@@ -204,6 +204,8 @@
 
 </main>
 
+<a class="fab" id="fab" href="#iletisim" aria-label="Bize yaz: iletişim formuna git">📩 <span>Bize yaz</span></a>
+
 <footer class="foot">
   <a class="brand small" href="#top"><span>Orn</span><span class="g">Game</span></a>
   <p>© 2026 OrnGame · <a href="gizlilik.html">Gizlilik Politikası</a></p>
@@ -294,6 +296,13 @@
       say('Mesaj şu an gönderilemedi. İnternet bağlantını kontrol edip tekrar dene ya da aşağıdaki adrese doğrudan yaz.','bad');
     }
   });
+
+  /* #iletisim gibi bağlantılar, sayfa tam yüklenince doğru yere otursun */
+  const fixHash=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(el)el.scrollIntoView({block:'start',behavior:'instant'})};
+  addEventListener('load',()=>{setTimeout(fixHash,60);setTimeout(fixHash,700);document.fonts&&document.fonts.ready.then(()=>setTimeout(fixHash,30))});
+  /* "Bize yaz" düğmesi iletişim bölümüne gelince gizlenir */
+  const fab=document.getElementById('fab'),con=document.getElementById('iletisim');
+  if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle('hide',e.isIntersecting)),{threshold:.05}).observe(con)}
 
   const mail=document.getElementById('mailText'),cp=document.getElementById('copyMail');
   if(mail.textContent.includes('@')){cp.hidden=false;cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(mail.textContent.trim());cp.textContent='Kopyalandı'}catch(e){cp.textContent='Kopyalanamadı'}setTimeout(()=>cp.textContent='Kopyala',1600)})}

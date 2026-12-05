@@ -132,3 +132,67 @@ h3{font-size:24px;font-weight:800}
   .links a{padding:8px 9px;font-size:15px}
   .doc table{font-size:14px}
 }
+
+/* ===== hareket ve canlılık ===== */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{background:transparent}
+html{background:var(--bg)}
+#progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:var(--grad);transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px var(--c2)}
+
+/* kelime işaretinde akan parıltı */
+.word .g,.brand .g{background-size:220% 100%;animation:shimmer 5s linear infinite}
+.word span.g{animation:drop .7s .18s cubic-bezier(.2,1.5,.4,1) both,shimmer 5s 1s linear infinite}
+@keyframes shimmer{to{background-position:220% 0}}
+.bar{animation:grow .8s .45s cubic-bezier(.6,0,.2,1) both,pulse 2.6s 1.3s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 34px var(--c3),0 0 8px var(--c1)}}
+
+/* düğmelerde ışık geçişi */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:sweep 3.2s 1.5s ease-in-out infinite}
+@keyframes sweep{0%{left:-60%}40%,100%{left:130%}}
+.soon{animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{border-color:rgba(255,215,106,.6);color:#fff}}
+
+/* istatistikler */
+.stats{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:clamp(18px,4vw,40px);flex-wrap:wrap}
+.stats li{display:grid}
+.stats b{font-size:clamp(30px,4vw,40px);line-height:1;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mut);font-size:15px}
+
+/* telefonlar: 3B eğim + hepsi süzülür */
+.phones{perspective:1200px;--rx:0deg;--ry:0deg}
+.phones .phone{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.p1{transform:translate(-118%,-48%) rotateX(var(--rx)) rotateY(var(--ry)) rotate(-11deg);animation:f1 7s ease-in-out infinite}
+.p2{transform:translate(-50%,-54%) rotateX(var(--rx)) rotateY(var(--ry));animation:f2 6s ease-in-out infinite}
+.p3{transform:translate(18%,-46%) rotateX(var(--rx)) rotateY(var(--ry)) rotate(10deg);animation:f3 8s ease-in-out infinite}
+@keyframes f1{50%{translate:0 -10px}}
+@keyframes f2{50%{translate:0 -16px}}
+@keyframes f3{50%{translate:0 -8px}}
+.glow{animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.75}}
+
+/* kayan şerit */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.03);padding:14px 0;transform:rotate(-1.2deg);margin:10px -10px}
+.mq-track{display:flex;gap:28px;width:max-content;animation:mq 26s linear infinite;font-weight:800;font-size:clamp(20px,3vw,30px);white-space:nowrap}
+.mq-track span:nth-of-type(4n+1){color:#fff}.mq-track span:nth-of-type(4n+2){color:var(--gold)}.mq-track span:nth-of-type(4n+3){color:var(--c1)}.mq-track span:nth-of-type(4n){color:var(--c3)}
+.mq-track i{font-style:normal;color:var(--c2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* kaydırınca belirme */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* kartlar canlansın */
+.feats li,.values li,.how{transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.feats li:hover,.values li:hover{transform:translateY(-6px);border-color:rgba(163,92,255,.6);box-shadow:0 14px 34px rgba(163,92,255,.22);background:rgba(255,255,255,.08)}
+.gicon{animation:wobble 4s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(0)}10%{transform:rotate(-8deg)}20%{transform:rotate(7deg)}30%{transform:rotate(0)}}
+.gallery img,.sg-shots img{transition:transform .3s,box-shadow .3s}
+.gallery figure:hover img,.sg-shots img:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 22px 44px rgba(255,61,154,.25)}
+.sg-shots.tall img:last-child:hover{transform:translateY(18px) scale(1.02)}
+.pill{animation:blink 2.4s ease-in-out infinite}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transition:transform .25s}
+.links a:hover::after{transform:scaleX(1)}
+
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}#fx{display:none}}

@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="progress" aria-hidden="true"></div>
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="OrnGame ana sayfa"><span>Orn</span><span class="g">Game</span></a>
@@ -40,6 +42,11 @@
       <a class="btn" href="#tabu-sisesi">İlk oyunumuz: Tabu Şişesi</a>
       <span class="soon">▶ Yakında Google Play'de</span>
     </div>
+    <ul class="stats">
+      <li><b data-count="3">3</b><span>oyun</span></li>
+      <li><b data-count="1332" data-plus="1">1332</b><span>Tabu kartı</span></li>
+      <li><b data-count="24">24</b><span>oyuncuya kadar</span></li>
+    </ul>
   </div>
   <div class="phones" aria-label="Tabu Şişesi oyunundan ekran görüntüleri">
     <figure class="phone p1"><img src="img/bottle.webp" alt="Şişe dönüyor ve anlatıcı olarak Zeynep'i seçiyor" width="390" height="844"></figure>
@@ -48,6 +55,10 @@
     <div class="glow" aria-hidden="true"></div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track">
+  <span>Tabu Şişesi</span><i>✦</i><span>Son Kale</span><i>✦</i><span>Demir Cephe</span><i>✦</i><span>Everything for gaming</span><i>✦</i><span>Tabu Şişesi</span><i>✦</i><span>Son Kale</span><i>✦</i><span>Demir Cephe</span><i>✦</i><span>Everything for gaming</span><i>✦</i>
+</div></div>
 
 <section class="band game" id="oyunlar">
   <div class="wrap">
@@ -178,6 +189,55 @@
   document.getElementById('prev').addEventListener('click',()=>step(-1));
   document.getElementById('next').addEventListener('click',()=>step(1));
   gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* galeri kendi kendine kayar; kullanıcı dokununca durur */
+  let auto=!RM,ai=0;
+  const stopAuto=()=>{auto=false};['pointerdown','wheel','keydown','touchstart'].forEach(ev=>gal.addEventListener(ev,stopAuto,{passive:true}));
+  setInterval(()=>{if(!auto||document.hidden)return;const r=gal.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    if(gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-4)gal.scrollTo({left:0,behavior:'smooth'});else step(1)},2800);
+
+  /* kaydırınca beliren öğeler */
+  const rv=document.querySelectorAll('.band h2,.intro,.feats li,.gallery-wrap,.how,.soon-game .sg-text,.soon-game .sg-shots,.values li,.about p,.contact p,.game-head');
+  if(!RM&&'IntersectionObserver' in window){
+    rv.forEach(el=>{el.classList.add('rv');const sib=el.parentElement?[...el.parentElement.children].filter(x=>x.matches('li')):[];const i=sib.indexOf(el);if(i>0)el.style.transitionDelay=(i*90)+'ms'});
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(el=>io.observe(el));
+  }
+
+  /* sayaçlar */
+  const fmt=n=>n.toLocaleString('tr-TR');
+  const counters=document.querySelectorAll('[data-count]');
+  const runCount=el=>{const end=+el.dataset.count,plus=el.dataset.plus?'+':'';if(RM){el.textContent=fmt(end)+plus;return}const t0=performance.now(),d=1400;
+    const tick=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=fmt(v)+(k===1?plus:'');if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+  if('IntersectionObserver' in window){const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runCount(e.target);co.unobserve(e.target)}}),{threshold:.6});counters.forEach(c=>{c.textContent='0';co.observe(c)})}
+
+  /* telefonlar fareyi izler */
+  const ph=document.querySelector('.phones');
+  if(ph&&!RM&&matchMedia('(pointer:fine)').matches){
+    ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');ph.style.setProperty('--ry',(x*14).toFixed(2)+'deg')});
+    ph.addEventListener('pointerleave',()=>{ph.style.setProperty('--rx','0deg');ph.style.setProperty('--ry','0deg')});
+  }
+
+  /* kaydırma ilerleme çubuğu */
+  const pr=document.getElementById('progress');
+  const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;pr.style.transform=`scaleX(${m>0?scrollY/m:0})`};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* arka planda süzülen ışık parçacıkları */
+  const cv=document.getElementById('fx'),cx=cv.getContext('2d');
+  if(cx&&!RM){
+    const cols=['61,232,255','163,92,255','255,61,154','255,215,106'];let W=0,H=0,dpr=1,P=[];
+    const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+      const n=Math.round(Math.min(70,W*H/22000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*2.2,vx:(Math.random()-.5)*.25,vy:-.12-Math.random()*.35,c:cols[Math.random()*4|0],a:.25+Math.random()*.55,t:Math.random()*6.28}))};
+    const loop=()=>{if(!document.hidden){cx.clearRect(0,0,W,H);const sy=scrollY*.15;
+      for(const p of P){p.x+=p.vx;p.y+=p.vy;p.t+=.03;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+        const yy=((p.y-sy*p.r*.4)%(H+20)+H+20)%(H+20)-10,al=p.a*(.6+.4*Math.sin(p.t));
+        cx.beginPath();cx.fillStyle=`rgba(${p.c},${al})`;cx.shadowColor=`rgba(${p.c},${al})`;cx.shadowBlur=8*p.r;cx.arc(p.x,yy,p.r,0,6.283);cx.fill()}}
+      requestAnimationFrame(loop)};
+    size();addEventListener('resize',size);requestAnimationFrame(loop);
+  }
+
   const mail=document.getElementById('mailText'),cp=document.getElementById('copyMail');
   if(mail.textContent.includes('@')){cp.hidden=false;cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(mail.textContent.trim());cp.textContent='Kopyalandı'}catch(e){cp.textContent='Kopyalanamadı'}setTimeout(()=>cp.textContent='Kopyala',1600)})}
 }
